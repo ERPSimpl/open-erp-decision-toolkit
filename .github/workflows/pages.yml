@@ -1,0 +1,42 @@
+name: Deploy ERPSimpl Open Toolkit to GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "resources/**"
+      - "articles/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Copy canonical Markdown resources into the Pages artifact
+        run: |
+          mkdir -p docs/resources docs/articles
+          cp resources/*.md docs/resources/
+          cp articles/*.md docs/articles/
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./docs"
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
