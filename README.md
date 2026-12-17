@@ -13,6 +13,11 @@ ERP decisions affect operating models, people, data, controls and long-term cost
 5. [ERP Total Cost of Ownership Calculator Guide](resources/erp-cost-calculator-guide.md) — build a realistic multi-year cost view.
 6. [AI Prompt Library for ERP Decisions](resources/erp-ai-prompt-library.md) — use AI to support discovery and analysis responsibly.
 
+## Practical ERP decision guides
+
+- [Before You Invite ERP Vendors: 10 Readiness Questions](articles/erp-readiness-before-vendor-demos.md)
+- [ERP Vendor Demonstrations: Test Real Scenarios](articles/why-erp-vendor-demos-need-scenarios.md)
+
 ## How to use the toolkit
 
 - Start with the readiness checklist before approaching vendors.
