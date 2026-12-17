@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "resources/**"
+      - "articles/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
@@ -26,6 +28,11 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Copy canonical Markdown resources into the Pages artifact
+        run: |
+          mkdir -p docs/resources docs/articles
+          cp resources/*.md docs/resources/
+          cp articles/*.md docs/articles/
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
